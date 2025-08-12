@@ -1,0 +1,39 @@
+
+ion-content{
+  --background: linear-gradient(160deg, blue, pink);
+}
+
+ion-fab-button ion-icon:active{
+background: red;
+}
+
+
+ion-card{
+  border: 2px solid black;
+  border-radius: 5%;
+  padding: 7px;
+}
+.todo1 p{
+  display:  inline-block;
+  font-weight: 600;
+}
+.todo1{
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  width: 90%;
+  left: 5%;
+}
+
+
+ion-card ion-item{
+border: 2px solid black;
+border-radius: 5%;
+margin: 3px;
+}
+ion-item p{
+  color: blue;
+}
+
+

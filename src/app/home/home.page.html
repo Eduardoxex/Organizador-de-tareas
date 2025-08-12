@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-item class="title">
+      <ion-label style="font-weight: 700;">
+       Todat Date: <ion-label>{{ today | date:'fullDate' }}</ion-label>
+      </ion-label>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true"  scroll-y="true">
+ 
+    
+    <ion-card class="todo1" *ngFor="let item of Todo_List; let i = index">
+  <ion-card-header class="todo1">
+    
+  
+      <ion-card-subtitle [style.color]="item.itemPriority === 'high' ? 'red' : (item.itemPriority === 'medium' ? 'yellow': 'green') ">
+      <ion-icon *ngIf="item.itemPriority === 'high'" color="danger" name="ellipse"></ion-icon> 
+      <ion-icon *ngIf="item.itemPriority === 'medium'" color="warning" name="ellipse"></ion-icon> 
+      <ion-icon *ngIf="item.itemPriority === 'low'" color="success" name="ellipse"></ion-icon> 
+
+      {{item.itemCategory}}
+    </ion-card-subtitle >
+      </ion-card-header>
+      
+    <ion-label style="display: flex; justify-content: space-evenly;">
+<p>Task:  </p>{{item.itemName}}
+    </ion-label>
+     <ion-label>
+<p>Deu date:    </p>{{item.itemDeuDate}}
+    </ion-label>
+     <ion-label>
+<p>Priority:   </p>{{item.itemPriority}}
+    </ion-label>
+    
+   <ion-item-divider></ion-item-divider>
+     <ion-card-content>
+      <ion-label>
+        Cuando: {{today | date:'fullDate'}}
+      </ion-label>
+    </ion-card-content>
+
+    <ion-item-divider></ion-item-divider>
+    <ion-row>
+      <ion-item>
+        <ion-icon name="share-outline"></ion-icon>
+        <p>
+          Compartir
+        </p>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon name="checkmark-outline"></ion-icon>
+        <p>
+          Completar
+        </p>
+      </ion-item>
+
+      <ion-item button (click)="delet(i)">
+        <ion-icon name="trash-outline" ></ion-icon>
+        <p>
+          Borar
+        </p>
+      </ion-item>
+    </ion-row>
+  </ion-card>
+    
+ <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="AddTask()">
+<ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+ </ion-fab> 
+
+
+    
+ 
+</ion-content>
